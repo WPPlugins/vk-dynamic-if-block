@@ -5,8 +5,8 @@
  * Description: A dynamic block that shows its inner blocks based on specified conditions, such as whether the current page is the front page or a single post.
  * Author: Vektor,Inc.
  * Author URI: https://vektor-inc.co.jp/en/
- * Version: 0.2.4
- * Stable tag: 0.2.3
+ * Version: 0.2.5
+ * Stable tag: 0.2.5
  * License: GPL-2.0-or-later
  * Text Domain: vk-dynamic-if-block
  *
@@ -19,14 +19,16 @@ defined( 'ABSPATH' ) || exit;
  * Composer Autoload
  */
 $autoload_path = plugin_dir_path( __FILE__ ) . 'vendor/autoload.php';
-// Deploy failure countermeasure for Vendor directory
+// Deploy failure countermeasure for Vendor directory.
 if ( file_exists( $autoload_path ) ) {
 	require_once $autoload_path;
 }
 
 function vk_dynamic_if_block_enqueue_scripts() {
+
+	$handle = 'vk-dynamic-if-block';
 	wp_enqueue_script(
-		'vk-dynamic-if-block',
+		$handle,
 		plugins_url( 'build/index.js', __FILE__ ),
 		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n', 'wp-components' ),
 		filemtime( plugin_dir_path( __FILE__ ) . 'build/index.js' )
