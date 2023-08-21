@@ -13,6 +13,10 @@
       "type": "string",
       "default": "none"
     },
+    "userRole": {
+      "type": "array",
+      "default": []
+    },
     "customFieldName": {
       "type": "string",
       "default": ""
@@ -28,6 +32,22 @@
     "exclusion": {
       "type": "boolean",
       "default": false
+    },
+    "periodDisplaySetting": {
+      "type": "string",
+      "default": "none"
+    },
+    "periodSpecificationMethod": {
+      "type": "string",
+      "default": "direct"
+    },
+    "periodDisplayValue": {
+      "type": "string",
+      "default": ""
+    },
+    "periodReferCustomField": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {

@@ -1,5 +1,5 @@
 === VK Dynamic If Block ===
-Contributors: vektor-inc,kurudrive
+Contributors: vektor-inc,kurudrive,doshimaf
 Tags: dynamic block, if, Conditional branch, Conditional Display, Custom Field, Full Site Editing
 Requires at least: 6.0
 Tested up to: 6.2
@@ -34,6 +34,11 @@ However, by nesting Dynamic If Blocks, various conditional branching can be hand
 3. Dynamic If block in the site editor.
 
 == Changelog ==
+
+= 0.6.0 =
+[ Add Function ] Added user roles condition
+[ Add Function ] Added date condition
+[ Fix ] Added UserRole label to block.
 
 = 0.5.0 =
 [ Add Function ]Added transforms settings to wrap and unwrap.
