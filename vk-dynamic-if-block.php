@@ -5,8 +5,8 @@
  * Description: A dynamic block displays its Inner Blocks based on specified conditions, such as whether the current page is the front page or a single post, the post type, or the value of a Custom Field.
  * Author: Vektor,Inc.
  * Author URI: https://vektor-inc.co.jp/en/
- * Version: 0.8.1
- * Stable tag: 0.8.1
+ * Version: 0.8.2
+ * Stable tag: 0.8.2
  * License: GPL-2.0-or-later
  * Text Domain: vk-dynamic-if-block
  *
@@ -26,11 +26,24 @@ if ( file_exists( $autoload_path ) ) {
 
 function vk_dynamic_if_block_enqueue_scripts() {
 
+	$script_dependencies = include plugin_dir_path( __FILE__ ) . '/build/index.asset.php';
+
+	// WordPress 6.5 以下の対策
+	if ( ! wp_script_is( 'react-jsx-runtime', 'registered' ) ) {
+		wp_enqueue_script(
+			'react-jsx-runtime',
+			plugins_url( 'build/react-jsx-runtime.js', __FILE__ ),
+			array( 'react' ),
+			'18.3.1',
+			true
+		);
+	}
+
 	$handle = 'vk-dynamic-if-block';
 	wp_enqueue_script(
 		$handle,
 		plugins_url( 'build/index.js', __FILE__ ),
-		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n', 'wp-components' ),
+		$script_dependencies['dependencies'],
 		filemtime( plugin_dir_path( __FILE__ ) . 'build/index.js' )
 	);
 
