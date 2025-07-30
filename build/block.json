@@ -5,6 +5,42 @@
   "category": "theme",
   "textdomain": "vk-dynamic-if-block",
   "attributes": {
+    "groups": {
+      "type": "array",
+      "default": [
+        {
+          "id": "default-group",
+          "name": "Group 1",
+          "conditions": [
+            {
+              "id": 1,
+              "type": "pageType",
+              "values": {}
+            }
+          ],
+          "operator": "and"
+        }
+      ]
+    },
+    "conditions": {
+      "type": "array",
+      "default": [
+        {
+          "id": "default-condition",
+          "conditions": [
+            {
+              "id": 1,
+              "type": "pageType",
+              "values": {}
+            }
+          ]
+        }
+      ]
+    },
+    "conditionOperator": {
+      "type": "string",
+      "default": "and"
+    },
     "ifPageType": {
       "type": "string",
       "default": "none"
